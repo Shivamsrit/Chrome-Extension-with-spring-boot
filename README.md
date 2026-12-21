@@ -18,18 +18,18 @@ Use this for practice questions and assessments where AI assistance is permitted
 
 ## 1. Configure the AI API key
 
-Set `CODECRAFT_API_KEY` in your environment. Do not put the key in `background.js`, `options.js`, `manifest.json`, or any file packaged with the extension.
+Set `GROQ_API_KEY` in your environment. Do not put the key in `background.js`, `options.js`, `manifest.json`, or any file packaged with the extension.
 
 Windows PowerShell (current terminal only):
 
 ```powershell
-$env:CODECRAFT_API_KEY="cc_your_actual_key_here"
-$env:CODECRAFT_MODEL="claude-opus-4.8"
+$env:GROQ_API_KEY="cc_your_actual_key_here"
+$env:GROQ_MODEL="qwen/qwen3.8-27b"
 cd spring-backend
 mvn spring-boot:run
 ```
 
-The configured default endpoint is `https://codecraftapi.com/v1/chat/completions`. The default model is `claude-opus-4.8`; confirm it is listed for your account and advertises the `vision` capability. You can override it with `CODECRAFT_MODEL` and the base URL with `CODECRAFT_BASE_URL` (normally leave the base URL unchanged). See the [CodeCraft Vision docs](https://codecraftapi.com/docs/vision) and [Models docs](https://codecraftapi.com/docs/models).
+The configured default endpoint is `https://api.groq.com/openai/v1/chat/completions`. The default model is `qwen/qwen3.8-27b`; confirm it is listed for your account and advertises the `vision` capability. You can override it with `GROQ_MODEL` and the base URL with `GROQ_BASE_URL` (normally leave the base URL unchanged). See the [CodeCraft Vision docs](https://codecraftapi.com/docs/vision) and [Models docs](https://codecraftapi.com/docs/models).
 
 ## 2. Load the extension
 
