@@ -6,7 +6,7 @@
   let timer = null;
   let drag = null;
 
-  function show(text) {
+  function show(text, duration = 5000) {
     clearTimeout(timer);
     if (!host || !host.isConnected) createOverlay();
 
@@ -15,7 +15,9 @@
     const label = root.querySelector(".answer");
     label.textContent = text;
     box.classList.add("visible");
-    timer = setTimeout(() => box.classList.remove("visible"), 2000);
+    if (duration > 0) {
+      timer = setTimeout(() => box.classList.remove("visible"), duration);
+    }
   }
 
   function createOverlay() {
@@ -26,7 +28,8 @@
     root.innerHTML = `
       <style>
         .box {
-          display:none; position:relative; min-width:120px; max-width:260px;
+          display:none; position:relative; min-width:120px;
+          max-width:min(380px, calc(100vw - 56px)); max-height:70vh; overflow-y:auto;
           padding:10px 14px 12px; border-radius:10px; color:#fff;
           background:#171923; border:1px solid #45495a;
           box-shadow:0 8px 30px rgba(0,0,0,.35);
@@ -40,7 +43,7 @@
         .close { border:0; padding:0; color:#b8c0d9; background:transparent; cursor:pointer; font-size:16px; }
       </style>
       <div class="box" role="status" aria-live="polite">
-        <div class="top"><span>Quick answer · 5 sec</span><button class="close" title="Close" aria-label="Close">×</button></div>
+        <div class="top"><span class="heading">Quick answer · 5 sec</span><button class="close" title="Close" aria-label="Close">×</button></div>
         <div class="answer"></div>
       </div>`;
     document.documentElement.appendChild(host);
@@ -72,7 +75,8 @@
 
   chrome.runtime.onMessage.addListener((message) => {
     if (message?.type === "QA_PING") return;
-    if (message?.type === "QA_SHOW_STATUS") show(message.text || "Working…");
-    if (message?.type === "QA_SHOW_ANSWER") show(message.text || "No answer returned");
+    if (message?.type === "QA_SHOW_ANSWER") {
+      show(message.text || "No answer returned", 5000);
+    }
   });
 })();

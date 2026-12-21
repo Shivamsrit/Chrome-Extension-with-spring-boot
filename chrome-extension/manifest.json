@@ -2,9 +2,10 @@
   "manifest_version": 3,
   "name": "Quick Answer",
   "version": "1.0.0",
-  "description": "Quick Answer Extension",
+  "description": "Capture the visible tab and show a concise AI answer.",
   "permissions": ["activeTab", "tabs", "scripting", "storage"],
-  "host_permissions": ["https://quick-answer-backend-1-0-0.onrender.com/*"],
+  "host_permissions": ["http://localhost:8080/*"],
+  "action": {"default_title": "Capture screenshot and answer"},
   "background": {"service_worker": "background.js"},
   "commands": {
     "capture-and-answer": {
